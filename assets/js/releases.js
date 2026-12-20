@@ -9,14 +9,14 @@
       url: "https://github.com/DDMinhUS/Emochy-android",
       api: "https://api.github.com/repos/DDMinhUS/Emochy-android/releases?per_page=30",
       commitsApi: "https://api.github.com/repos/DDMinhUS/Emochy-android/commits/",
-      cacheKey: "emochy_rel_android_v2"
+      cacheKey: "emochy_rel_android_v3"
     },
     desktop: {
       slug: "DDMinhUS/Emochy-Desktop",
       url: "https://github.com/DDMinhUS/Emochy-Desktop",
       api: "https://api.github.com/repos/DDMinhUS/Emochy-Desktop/releases?per_page=30",
       commitsApi: "https://api.github.com/repos/DDMinhUS/Emochy-Desktop/commits/",
-      cacheKey: "emochy_rel_desktop_v2"
+      cacheKey: "emochy_rel_desktop_v3"
     }
   };
 
