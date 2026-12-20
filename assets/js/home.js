@@ -23,32 +23,7 @@
   function visible(el) { return onScreen.has(el) ? onScreen.get(el) : true; }
 
   // ------------------------------------------------------------------
-  // module icons and previews, straight from the module store
-  // ------------------------------------------------------------------
-  // the store's r2 bucket first, so page views never count against the worker; the worker itself is the fallback
-  var FEED_HOSTS = ["https://cdn.mochy.fun", "https://feed.mochy.fun"];
-  function fromFeed(img, path, onGone) {
-    var tries = 0;
-    img.addEventListener("load", function () { img.classList.add("in"); });
-    img.addEventListener("error", function () {
-      tries += 1;
-      if (tries < FEED_HOSTS.length) img.src = FEED_HOSTS[tries] + path;
-      else if (onGone) onGone();
-    });
-    img.src = FEED_HOSTS[0] + path;
-  }
-  document.querySelectorAll("[data-feed-icon]").forEach(function (img) {
-    fromFeed(img, "/icons/" + img.getAttribute("data-feed-icon"));
-  });
-  // a module whose preview is gone from the store drops out of the row instead of leaving a blank card
-  document.querySelectorAll("[data-feed-pic]").forEach(function (img) {
-    fromFeed(img, "/pictures/" + img.getAttribute("data-feed-pic"), function () {
-      var col = img.closest(".mod-col");
-      if (col) col.hidden = true;
-    });
-  });
-
-  // ------------------------------------------------------------------
+  // Module media is bundled with the Emochy website.
   // the module row: drag it with a mouse, or step through with the arrows
   // ------------------------------------------------------------------
   var scroller = document.querySelector(".mod-scroller");

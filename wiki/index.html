@@ -4052,7 +4052,7 @@ audio.example.org
 art.example.org</code></pre>
 <p>Use the host HTTP interface for requests. For a support page, put the contents of the <a href="#modules-web">support object</a> directly in <code>src/main/assets/mochy-support.json</code> without the outer support key.</p>
 <p class="sub">kotlin in, one <code>.mochypck</code> out</p>
-<p>anyone can make a pack. you write your providers in kotlin, build them into an apk, and the <code>mochypck</code> tool turns that apk plus a small <code>pack.json</code> into the file people add. you don't need Emochy's own code for any of it, everything lives in <a href="https://github.com/realidkroo/mochypck">realidkroo/mochypck</a>.</p>
+<p>anyone can make a pack. you write your providers in kotlin, build them into an apk, and the <code>mochypck</code> tool turns that apk plus a small <code>pack.json</code> into the file people add. you don't need Emochy's own code for any of it, everything lives in realidkroo/mochypck.</p>
 <div class="flow"><div>your kotlin<small>a provider class</small></div><i>→</i><div>an apk<small>never installed</small></div><i>→</i><div>pack.json<small>what's inside</small></div><i>→</i><div>mochypck compile</div><i>→</i><div>my-pack.mochypck</div></div>
 <h2>1: get the tool</h2>
 <p>you need jdk 21.</p>
@@ -4255,7 +4255,7 @@ mochypck extract my-pack.mochypck --out ./unpacked</code></pre>
 <tr><td><code>account_sync</code></td><td>Account sync</td><td>likes, playlists and history synced with an account</td></tr>
 <tr><td><code>look</code>, <code>audio_fx</code></td><td>Looks &amp; skins, Audio effects</td><td>looks and mixer effects, from code</td></tr>
 </table></div>
-<p>the byte-by-byte layout of the file is in <a href="https://github.com/realidkroo/mochypck/blob/main/docs/SPEC.md">docs/SPEC.md</a> on github, if you want to write your own reader.</p>
+<p>the byte-by-byte layout of the file is in docs/SPEC.md on github, if you want to write your own reader.</p>
 </article>
 <article class="page" data-group="Sharing &amp; help" data-title="Sharing &amp; the catalog" id="modules-share">
 <h1>Sharing</h1>
@@ -4708,7 +4708,6 @@ val cover = rememberCover(song)</code></pre>
 <a href="../download-desktop.html">Download Desktop</a>
 <a href="https://github.com/DDMinhUS/Emochy-android">GitHub</a>
 <a href="https://discord.gg/e9nMtByPFu">Discord</a>
-
 </nav>
 <img alt="" class="footer-art" decoding="async" height="1095" loading="lazy" src="../assets/img/mochy-phone.webp?v=3" width="648"/>
 <a href="../legal.html">Emochy • Emu · Giấy phép</a></footer>

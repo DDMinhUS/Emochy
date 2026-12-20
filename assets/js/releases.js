@@ -251,7 +251,7 @@
 
     function syncTabs() {
       if (seg) {
-        seg.setAttribute("data-count", "3");
+        seg.setAttribute("data-count", "2");
         seg.setAttribute("data-channel", state.channel);
       }
       if (stableTab) stableTab.setAttribute("aria-pressed", state.channel === "stable" ? "true" : "false");
