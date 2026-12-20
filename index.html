@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Emochy - Music, With style &lt;3</title>
+<meta content="Emochy: a free, open-source music player for Android, Desktop, and TV with style. Player themes, synced lyrics, audio lab, and community modules." name="description"/>
+<link href="https://emochy-emu.workspace-246577.chatgpt.site/" rel="canonical"/>
+<meta content="https://emochy-emu.workspace-246577.chatgpt.site/" property="og:url"/>
+<meta content="website" property="og:type"/>
+<meta content="Emochy" property="og:site_name"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<!-- what google reads about the site and the app, for its search results -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Emochy", "alternateName": ["Emochy", "mochy.fun"], "url": "https://emochy-emu.workspace-246577.chatgpt.site/"}, {"@type": "SoftwareApplication", "name": "Emochy", "url": "https://emochy-emu.workspace-246577.chatgpt.site/", "description": "A free, open-source music player for Android, Android TV and desktop, with player themes, synced lyrics, an audio lab and community modules.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Android, Android TV, Windows 64-bit", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://emochy-emu.workspace-246577.chatgpt.site/download.html", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "image": "https://emochy-emu.workspace-246577.chatgpt.site/assets/img/og.png"}]}</script>
+<meta content="#0e0e0f" name="theme-color"/>
+<meta content="Emochy" property="og:title"/>
+<meta content="Music, with style &lt;3. Free, open source, on Phone, Desktop &amp; TV." property="og:description"/>
+<meta content="https://emochy-emu.workspace-246577.chatgpt.site/assets/img/og.png" property="og:image"/>
+<meta content="956" property="og:image:width"/>
+<meta content="566" property="og:image:height"/>
+<link href="assets/img/logo.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&amp;display=swap" rel="stylesheet"/>
+<!-- fira code for the ring only, cut down to just its letters so it weighs a couple of kb -->
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@600&amp;display=swap&amp;text=EMOCHYUSI%E2%80%A2%20" rel="stylesheet"/>
+<link href="assets/css/site.css?v=20261204b" rel="stylesheet"/>
+<link href="assets/css/home.css?v=20261204b" rel="stylesheet"/>
+<link as="image" href="assets/img/mascot.webp?v=20261204b" rel="preload" type="image/webp"/>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="dots home-page" data-page="home">
+<header class="topnav" id="topnav">
+<nav aria-label="Main" class="wrap nav">
+<div class="nav-left">
+<a aria-label="Emochy home" class="nav-logo" href="./">
+<img alt="" height="35" src="assets/img/logo.svg" width="32"/>
+</a>
+<span aria-hidden="true" class="nav-sep"></span>
+<a aria-label="Emochy on GitHub" class="nav-gh" href="https://github.com/DDMinhUS/Emochy-android" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.18-.02-2.14-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"></path></svg>
+</a>
+</div>
+<button aria-expanded="false" aria-label="Menu" class="nav-toggle press" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</button>
+<div class="nav-links">
+<a href="wiki/">Docs</a><span aria-hidden="true"></span>
+<a href="#download">Download</a><span aria-hidden="true"></span>
+<a href="#community">Community</a>
+</div>
+</nav>
+</header>
+<main>
+<!-- hero: the headline on the left, the mascot showing Emochy on her phone on the right -->
+<section aria-label="Emochy" class="hero">
+<div aria-hidden="true" class="ring-wrap">
+<svg class="ring" viewbox="0 0 1000 1000">
+<defs><path d="M500,500 m-377,0 a377,377 0 1,1 754,0 a377,377 0 1,1 -754,0" id="ringPath"></path></defs>
+<circle cx="500" cy="500" r="400"></circle>
+<text><textpath href="#ringPath" lengthadjust="spacing" textlength="2360">EMOCHY MUSIC • EMOCHY MUSIC • EMOCHY MUSIC • EMOCHY MUSIC • </textpath></text>
+</svg>
+</div>
+<div class="wrap hero-grid">
+<div class="hero-copy">
+<h1>
+<span class="kicker">Emochy • Emu</span>
+<span class="headline">With style &lt;3</span>
+</h1>
+<div class="hero-cta">
+<a class="pill press" href="#download">
+<i><svg aria-hidden="true" class="line" viewbox="0 0 24 24"><path d="M12 4.5v11M7 11l5 5 5-5M5.5 19.5h13"></path></svg></i>
+            Download Here!
+          </a>
+<a class="pill press" href="#community">
+<i><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"></path></svg></i>
+            Join community
+          </a>
+</div>
+</div>
+<div aria-hidden="true" class="mascot-stage hero-mascot">
+<div class="mascot-rig">
+<img alt="" fetchpriority="high" height="1896" src="assets/img/mascot.webp?v=20261204b" width="1100"/>
+<canvas></canvas>
+</div>
+</div>
+</div>
+</section>
+<!-- devices: pinned while the cards slide past, desktop, then phone, then tv -->
+<section aria-label="Emochy on every device" class="devices-rail" id="devicesRail">
+<div class="devices-pin">
+<div aria-hidden="true" class="watermark"><div class="wm-row"><span>DEVICES</span><span>DEVICES</span><span>DEVICES</span><span>DEVICES</span></div></div>
+<div class="devices-viewport">
+<div class="devices-track">
+<div class="device-item device-desktop">
+<span class="device-label">Emochy Desktop</span>
+<div class="device-frame">
+<img alt="Emochy Desktop showing synced lyrics next to the player" decoding="async" height="900" loading="lazy" src="assets/img/app-desktop.webp" width="1440"/>
+</div>
+</div>
+<div class="device-item device-phone">
+<span class="device-label">Emochy Phone</span>
+<div class="device-frame">
+<img alt="Emochy on a phone, the home screen with the mini player" decoding="async" height="1000" loading="lazy" src="assets/img/app-home.webp" width="450"/>
+</div>
+</div>
+<div class="device-item device-tv">
+<span class="device-label">Emochy Tv</span>
+<div class="device-frame">
+<img alt="Emochy TV home screen with the song playing in the background" decoding="async" height="916" loading="lazy" src="assets/img/app-tv.webp" width="1600"/>
+</div>
+</div>
+</div>
+</div>
+<div class="devices-overlay">
+<div class="wrap">
+<h2 class="sec-title">Phone, Desktop, TV, you<br/>name it.</h2>
+<p class="sec-sub">Desktop is still in alpha and runs on a different base (Rust) than the phone and TV app.* The TV version comes bundled with the Android app.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- modular: built-in themes, then modules from the store, their icons and previews fetched live -->
+<section aria-labelledby="modularHeading" class="modular-section" id="modular">
+<div aria-hidden="true" class="watermark"><div class="wm-row"><span>MODULAR</span><span>MODULAR</span><span>MODULAR</span><span>MODULAR</span></div></div>
+<div aria-label="Player themes and modules" class="mod-scroller" tabindex="0">
+<div class="modular-grid">
+<div class="mod-col">
+<div class="mod-head"><span>Built-in Player themes</span><span aria-live="polite" class="mod-theme-name">Flagship</span></div>
+<div class="mod-card mod-cycle" data-names="Flagship,Turntable,iPod">
+<img alt="The Flagship player theme" class="on" decoding="async" height="1200" loading="lazy" src="assets/img/app-flagship.webp" width="540"/>
+<img alt="The Turntable player theme" decoding="async" height="1200" loading="lazy" src="assets/img/app-turntable.webp" width="540"/>
+<img alt="The iPod player theme" decoding="async" height="1200" loading="lazy" src="assets/img/app-ipod.webp" width="540"/>
+</div>
+</div>
+<div class="mod-col">
+<div class="mod-head">
+<img alt="" class="mod-ico" data-feed-icon="1573357652115984504" decoding="async" height="28" loading="lazy" width="28"/>
+<span>VitroGlass </span>
+</div>
+<div class="mod-card">
+<img alt="Liquid glass mini player and nav bar from the VitroGlass module" class="mod-shot-bottom" decoding="async" height="1200" loading="lazy" src="assets/img/app-liked.webp" width="540"/>
+</div>
+</div>
+<div class="mod-col">
+<div class="mod-head">
+<img alt="" class="mod-ico" data-feed-icon="1576606141033750739" decoding="async" height="28" loading="lazy" width="28"/>
+<span>Muzo LossLess stream </span>
+</div>
+<div class="mod-card mod-source">
+<img alt="" class="mod-banner" data-feed-icon="1576606141033750739" decoding="async" height="512" loading="lazy" width="1024"/>
+<div class="mod-source-copy">
+<span class="mod-tag">Source module</span>
+<strong>Lossless FLAC for your YouTube Music songs.</strong>
+<p>Found straight from each song's own id, so the queue, lyrics and likes stay just as they are. Bring your own free Muzo Data key.</p>
+</div>
+</div>
+</div>
+<div class="mod-col">
+<div class="mod-head">
+<img alt="" class="mod-ico" data-feed-icon="1577794448941781134" decoding="async" height="28" loading="lazy" width="28"/>
+<span>Royal Flush </span>
+</div>
+<div class="mod-card">
+<img alt="The Royal Flush player theme, a card table around the cover" decoding="async" height="1200" loading="lazy" src="assets/img/app-royalflush.webp" width="540"/>
+</div>
+</div>
+<div class="mod-col">
+<div class="mod-head">
+<img alt="" class="mod-ico" data-feed-icon="1575138821266210876" decoding="async" height="28" loading="lazy" width="28"/>
+<span>DOOM (1993) </span>
+</div>
+<div class="mod-card">
+<img alt="DOOM running inside the player while music plays" decoding="async" height="1200" loading="lazy" src="assets/img/app-doom.webp" width="540"/>
+</div>
+</div>
+<div class="mod-col">
+<div class="mod-head">
+<img alt="" class="mod-ico" data-feed-icon="1575018556737847387" decoding="async" height="28" loading="lazy" width="28"/>
+<span>Kanso </span>
+</div>
+<div class="mod-card">
+<img alt="The Kanso player theme" data-feed-pic="1575018556737847387/1577203757056266340" decoding="async" height="2400" loading="lazy" width="1080"/>
+</div>
+</div>
+<div class="mod-col">
+<div class="mod-head">
+<img alt="" class="mod-ico" data-feed-icon="1576709633555439766" decoding="async" height="28" loading="lazy" width="28"/>
+<span>Now Playing Pod</span>
+</div>
+<div class="mod-card">
+<img alt="The Now Playing Pod player theme" data-feed-pic="1576709633555439766/1576709871045320915" decoding="async" height="2400" loading="lazy" width="1080"/>
+</div>
+</div>
+<div class="mod-col">
+<div class="mod-head">
+<img alt="" class="mod-ico" data-feed-icon="1572753661086539807" decoding="async" height="28" loading="lazy" width="28"/>
+<span>Vinyl Wave </span>
+</div>
+<div class="mod-card">
+<img alt="The Vinyl Wave player theme" data-feed-pic="1572753661086539807/1573963781787090994" decoding="async" height="2400" loading="lazy" width="1080"/>
+</div>
+</div>
+<div class="mod-col">
+<div class="mod-head">
+<img alt="" class="mod-ico" data-feed-icon="1574429562434093117" decoding="async" height="28" loading="lazy" width="28"/>
+<span>Cassette Queue</span>
+</div>
+<div class="mod-card">
+<img alt="The Cassette Queue player theme" data-feed-pic="1574429562434093117/1574430399285694564" decoding="async" height="2400" loading="lazy" width="1080"/>
+</div>
+</div>
+<div class="mod-col">
+<div class="mod-head">
+<img alt="" class="mod-ico" data-feed-icon="1573928756387774615" decoding="async" height="28" loading="lazy" width="28"/>
+<span>Sn-Haze </span>
+</div>
+<div class="mod-card">
+<img alt="The Sn-Haze player theme" data-feed-pic="1573928756387774615/1573928756643504239" decoding="async" height="2400" loading="lazy" width="1080"/>
+</div>
+</div>
+<div class="mod-col">
+<div class="mod-head">
+<img alt="" class="mod-ico" data-feed-icon="1572060423400980641" decoding="async" height="28" loading="lazy" width="28"/>
+<span>BitGlass </span>
+</div>
+<div class="mod-card">
+<img alt="The BitGlass player theme" data-feed-pic="1572060423400980641/1573753392029765683" decoding="async" height="2400" loading="lazy" width="1080"/>
+</div>
+</div>
+<div class="mod-col">
+<div class="mod-head">
+<img alt="" class="mod-ico" data-feed-icon="1575112001385144370" decoding="async" height="28" loading="lazy" width="28"/>
+<span>CD Archive</span>
+</div>
+<div class="mod-card">
+<img alt="The CD Archive player theme" data-feed-pic="1575112001385144370/1575114492272975953" decoding="async" height="2400" loading="lazy" width="1080"/>
+</div>
+</div>
+<div class="mod-col">
+<div class="mod-head">
+<img alt="" class="mod-ico" data-feed-icon="1573592465653366834" decoding="async" height="28" loading="lazy" width="28"/>
+<span>Miku</span>
+</div>
+<div class="mod-card">
+<img alt="The Miku player theme" data-feed-pic="1573592465653366834/1573953270823784589" decoding="async" height="2400" loading="lazy" width="1080"/>
+</div>
+</div>
+</div>
+</div>
+<div class="modular-foot">
+<div class="wrap modular-foot-row">
+<div>
+<h2 class="sec-title" id="modularHeading">Customizable, Modular</h2>
+<p class="sec-sub">Customize Emochy with local modules from developers you trust. Import a module file and make the player yours.</p>
+</div>
+<div class="mod-arrows">
+<button aria-label="Scroll modules back" class="mod-arrow press" data-dir="-1" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6"></path></svg></button>
+<button aria-label="Scroll modules forward" class="mod-arrow press" data-dir="1" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m9.5 6 6 6-6 6"></path></svg></button>
+</div>
+</div>
+</div>
+</section>
+<!-- quick tour: a phone you drive with the app's own mini player and bottom bar -->
+<section aria-labelledby="tourHeading" class="tour-section" id="tour">
+<div class="wrap tour-layout">
+<div class="tour-heading">
+<h2 class="sec-title" id="tourHeading">Quick tour here</h2>
+<p class="sec-sub">Tap around, the bars work like the real ones.</p>
+</div>
+<div class="tour-controls">
+<div aria-label="Open the player" class="tour-mini" role="button" tabindex="0">
+<img alt="" class="tour-mini-art" decoding="async" height="60" loading="lazy" src="assets/img/tour-cover.webp" width="60"/>
+<span class="tour-mini-meta">
+<b>Royalty</b>
+<span>Egzod, Maestro Chives, Neoni</span>
+</span>
+<button aria-label="Pause" class="tour-mini-btn tour-play press" type="button">
+<svg aria-hidden="true" class="i-pause" viewbox="0 0 24 24"><rect height="14" rx="1.6" width="3.6" x="6.5" y="5"></rect><rect height="14" rx="1.6" width="3.6" x="13.9" y="5"></rect></svg>
+<svg aria-hidden="true" class="i-play" viewbox="0 0 24 24"><path d="M8 5.6v12.8c0 .9 1 1.4 1.7.9l9.4-6.4c.6-.4.6-1.4 0-1.8L9.7 4.7C9 4.2 8 4.7 8 5.6Z"></path></svg>
+</button>
+<button aria-label="Next song" class="tour-mini-btn tour-next press" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3.5 7.2v9.6c0 .8.9 1.3 1.6.8L12 12.9v3.9c0 .8.9 1.3 1.6.8l6.9-4.8c.6-.4.6-1.2 0-1.6l-6.9-4.8c-.7-.5-1.6 0-1.6.8v3.9L5.1 6.4c-.7-.5-1.6 0-1.6.8Z"></path></svg>
+</button>
+<i aria-hidden="true" class="tour-mini-progress"></i>
+</div>
+<div aria-label="App pages" class="tour-nav" role="tablist">
+<span aria-hidden="true" class="tour-nav-hl"></span>
+<button aria-label="Home" aria-selected="true" class="on" data-screen="home" role="tab" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path class="fill" d="M10.6 3.6a2.2 2.2 0 0 1 2.8 0l6.3 5.3c.5.4.8 1 .8 1.7v8.1c0 1.2-1 2.2-2.2 2.2h-3.1a1 1 0 0 1-1-1v-4.4a1 1 0 0 0-1-1h-2.4a1 1 0 0 0-1 1v4.4a1 1 0 0 1-1 1H5.7c-1.2 0-2.2-1-2.2-2.2v-8.1c0-.7.3-1.3.8-1.7Z"></path></svg>
+</button>
+<button aria-label="Search" aria-selected="false" data-screen="search" role="tab" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m20 20-4.6-4.6"></path></svg>
+</button>
+<button aria-label="Library" aria-selected="false" data-screen="library" role="tab" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><rect height="14" rx="3.2" width="14" x="6.5" y="3.5"></rect><path d="M3.5 7v10.3a3.2 3.2 0 0 0 3.2 3.2H17"></path><path d="M12.5 13.6a1.6 1.6 0 1 1-1.6-1.6h1.6V7.8h2.8"></path></svg>
+</button>
+<button aria-label="Emochy" aria-selected="false" data-screen="Emochy" role="tab" type="button">
+<svg aria-hidden="true" class="logo" viewbox="58 48 128 139"><path d="M163.5 96.35C180.17 105.97 180.17 130.03 163.5 139.65L108 171.69C91.33 181.32 70.5 169.29 70.5 150.04V85.96C70.5 66.71 91.33 54.68 108 64.31Z" stroke-width="17"></path><path d="M97 112L108.5 98L120 112" stroke-width="11"></path><path d="M110.33 125C111.87 133.44 121.87 148.7 142.94 149.92" stroke-width="11"></path></svg>
+</button>
+</div>
+</div>
+<div aria-live="polite" class="tour-phone">
+<img alt="Emochy home screen" class="on" data-screen="home" decoding="async" height="1000" loading="lazy" src="assets/img/app-home.webp" width="450"/>
+<img alt="Emochy search, moods and genres" data-screen="search" data-src="assets/img/app-search.webp" decoding="async" height="1000" width="450"/>
+<img alt="Emochy library with imports" data-screen="library" data-src="assets/img/app-library.webp" decoding="async" height="1000" width="450"/>
+<img alt="Emochy profile with listening stats" data-screen="Emochy" data-src="assets/img/app-profile.webp" decoding="async" height="1000" width="450"/>
+<img alt="Emochy player playing Royalty" data-screen="player" data-src="assets/img/app-player.webp" decoding="async" height="1000" width="450"/>
+</div>
+</div>
+</section>
+<!-- faq -->
+<section aria-labelledby="faqHeading" class="faq-section" id="faq">
+<div aria-hidden="true" class="watermark"><div class="wm-row"><span>QUESTION</span><span>QUESTION</span><span>QUESTION</span><span>QUESTION</span></div></div>
+<div class="wrap faq-grid">
+<div class="faq-intro">
+<h2 class="sec-title" id="faqHeading">Frequently<br/>Asked<br/>Questions</h2>
+<p class="sec-sub">Everything you probably wanted to ask before installing.</p>
+</div>
+<div class="faq-panel">
+<div class="faq-item open">
+<button aria-expanded="true" class="faq-q" type="button">
+<span>Is it safe to log in? Do I even need an account?</span>
+<span aria-hidden="true" class="faq-plus"><svg viewbox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11"></path></svg></span>
+</button>
+<div class="faq-a-wrap"><div class="faq-a">
+<p>You never have to log in to use Emochy. Search, playback, synced lyrics and downloads all work without an account. Signing in is only for syncing your YouTube Music library, importing playlists from Spotify, Apple Music or Tidal, or showing your Discord status. Login opens the service's real page and your tokens stay on your device. Emochy is open source under GPL-3.0.</p>
+</div></div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q" type="button">
+<span>How is Emochy Desktop different from the Android app?</span>
+<span aria-hidden="true" class="faq-plus"><svg viewbox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11"></path></svg></span>
+</button>
+<div class="faq-a-wrap"><div class="faq-a">
+<p>Emochy Desktop is a native Rust music app for Windows 64-bit, maintained by Emu. It works independently from Android. Pair your own devices in Settings → Device integration.</p>
+</div></div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q" type="button">
+<span>Where do I download Emochy TV?</span>
+<span aria-hidden="true" class="faq-plus"><svg viewbox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11"></path></svg></span>
+</button>
+<div class="faq-a-wrap"><div class="faq-a">
+<p>Emochy TV comes inside the normal Android APK. Install the <a href="download.html">Android build</a> on your Android TV or Google TV and it opens the remote-friendly TV layout by itself.</p>
+</div></div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q" type="button">
+<span>Can I install liquid glass, custom themes, or lossless modules?</span>
+<span aria-hidden="true" class="faq-plus"><svg viewbox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11"></path></svg></span>
+</button>
+<div class="faq-a-wrap"><div class="faq-a">
+<p>Emochy supports local modules for themes, effects, lyrics and music sources. Import files from developers you trust and read the module documentation to get started.</p>
+</div></div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q" type="button">
+<span>Why does macOS or Windows warn me when opening Desktop?</span>
+<span aria-hidden="true" class="faq-plus"><svg viewbox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11"></path></svg></span>
+</button>
+<div class="faq-a-wrap"><div class="faq-a">
+<p>The Windows executable is not signed with a paid certificate. Download it only from the Emochy release page linked here.</p>
+</div></div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q" type="button">
+<span>App feels laggy on Android, or Desktop covers don't animate?</span>
+<span aria-hidden="true" class="faq-plus"><svg viewbox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11"></path></svg></span>
+</button>
+<div class="faq-a-wrap"><div class="faq-a">
+<p>On older Android phones, lower blur in customization settings. On Windows, install ffmpeg if animated covers need it: winget install ffmpeg.</p>
+</div></div>
+</div>
+</div>
+</div>
+</section>
+<!-- download: two plain cards with the real app inside, the mascot leaning in behind them -->
+<section aria-labelledby="downloadHeading" class="download-section" id="download">
+<div aria-hidden="true" class="watermark wm-double">
+<div class="wm-row"><span>DOWNLOAD</span><span>DOWNLOAD</span><span>DOWNLOAD</span><span>DOWNLOAD</span></div>
+<div class="wm-row wm-reverse"><span>DOWNLOAD</span><span>DOWNLOAD</span><span>DOWNLOAD</span><span>DOWNLOAD</span></div>
+</div>
+<div aria-hidden="true" class="mascot-stage dl-mascot">
+<div class="mascot-rig">
+<img alt="" decoding="async" height="1896" loading="lazy" src="assets/img/mascot.webp?v=20261204b" width="1100"/>
+<canvas></canvas>
+</div>
+</div>
+<div class="wrap dl-content">
+<h2 class="sec-title" id="downloadHeading">Download now</h2>
+<div class="dl-cards">
+<div class="dl-col">
+<a class="dl-card press" href="download.html">
+<span class="dl-card-ver" id="homeAndroidVer">Latest Beta</span>
+<span class="dl-card-name">Android</span>
+<span class="dl-card-count" id="homeAndroidCount">Phone &amp; TV</span>
+<span aria-hidden="true" class="dl-shot dl-shot-phone"><img alt="" decoding="async" height="1200" loading="lazy" src="assets/img/app-flagship.webp" width="540"/></span>
+</a>
+<a class="dl-source" href="https://github.com/DDMinhUS/Emochy-android" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.18-.02-2.14-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"></path></svg>
+            View Sources
+          </a>
+</div>
+<div class="dl-col">
+<a class="dl-card press" href="download-desktop.html">
+<span class="dl-card-ver" id="homeDesktopVer">Latest Alpha</span>
+<span class="dl-card-name">Desktop</span>
+<span class="dl-card-count" id="homeDesktopCount">Windows 64-bit</span>
+<span aria-hidden="true" class="dl-shot dl-shot-desktop"><img alt="" decoding="async" height="900" loading="lazy" src="assets/img/app-desktop.webp" width="1440"/></span>
+</a>
+<a class="dl-source" href="https://github.com/DDMinhUS/Emochy-Desktop" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.18-.02-2.14-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.98 10.98 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"></path></svg>
+            View Sources
+          </a>
+</div>
+</div>
+</div>
+</section>
+<!-- community -->
+<section aria-labelledby="communityHeading" class="community-section" id="community">
+<div class="wrap">
+<h2 id="communityHeading">Say Hi! join our community &lt;3</h2>
+<div class="community-pills">
+<a class="pill press" href="https://discord.gg/e9nMtByPFu" rel="noopener noreferrer" target="_blank">
+<i><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"></path></svg></i>
+          Join our discord!
+        </a>
+</div>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap foot-grid">
+<div>
+<span class="brand-name"><img alt="" height="33" src="assets/img/logo.svg" width="30"/>Emochy</span>
+<small>not affiliated by google, apple, or other.</small>
+<div class="year">2026</div>
+</div>
+<div class="foot-cols">
+<nav aria-label="Downloads" class="foot-col">
+<b>Download</b>
+<a href="download.html">Emochy for Android</a>
+<a href="download-desktop.html">Emochy for Desktop</a>
+<a href="changelog.html">Changelog</a>
+</nav>
+<nav aria-label="Resources" class="foot-col">
+<b>Resources</b>
+<a href="wiki/">Documentation</a>
+<a href="wiki/#modules-types">Modules Guide</a>
+<a href="wiki/#roadmap">Roadmap</a>
+</nav>
+<nav aria-label="Community" class="foot-col">
+<b>Community</b>
+<a href="https://discord.gg/e9nMtByPFu" rel="noopener noreferrer" target="_blank">Discord</a>
+<a href="https://github.com/DDMinhUS/Emochy-android" rel="noopener noreferrer" target="_blank">GitHub (Android)</a>
+<a href="https://github.com/DDMinhUS/Emochy-Desktop" rel="noopener noreferrer" target="_blank">GitHub (Desktop)</a>
+</nav>
+</div>
+</div>
+<a href="legal.html">Emochy • Emu · Giấy phép</a></footer>
+<script defer="" src="assets/js/site.js?v=20261204b"></script>
+<script defer="" src="assets/js/mascot.js?v=20261204b"></script>
+<script defer="" src="assets/js/home.js?v=20261204c"></script>
+<script defer="" src="assets/js/releases.js?v=20261220a"></script>
+</body>
+</html>
