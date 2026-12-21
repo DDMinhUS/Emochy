@@ -10,6 +10,8 @@ Windows releases: https://github.com/DDMinhUS/Emochy-Desktop/releases
 
 Static HTML/CSS/JS. Preview: `python -m http.server 8080`. Release assets come from DDMinhUS/Emochy-android and DDMinhUS/Emochy-Desktop. Only arm64 Android and x64 Windows are distributed.
 
-The deployed site is hosted with Sites. New app releases are read from GitHub by the download pages, so publishing an app release does not require redeploying the website. Changes to the website source itself need another Sites publication or deployment to a host of your choice.
+The existing site is hosted with Sites. Vercel deployment is being configured directly from this repository's `main` branch; the import currently requires the account owner's email verification before the first deployment can finish. `vercel.json` declares a buildless static website served from the repository root. No application signing key or API secret is needed by this website.
+
+After Vercel is connected, pushing website changes to `main` automatically redeploys the same production URL. New Android/Windows releases are read separately from GitHub Releases by the download pages, so publishing an app release does not require redeploying the website. The original Sites address stays available for links in already-installed apps.
 
 Website derived from Mochy Music docs (realidkroo and contributors), GPL-3.0. See NOTICE, LICENSE.txt and legal.html. Changes prepared with AI assistance; validation is recorded in the delivery report.
