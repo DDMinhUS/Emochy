@@ -29,7 +29,7 @@
     links[page.id] = a;
   });
 
-  // build an "on this page" strip for pages with 3+ sections so long guides are easy to skim
+  // build an "trong trang này" strip for pages with 3+ sections so long guides are easy to skim
   function slug(text) {
     return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section";
   }
@@ -38,13 +38,13 @@
     if (heads.length < 3) return;
     var nav = document.createElement("nav");
     nav.className = "onpage";
-    nav.setAttribute("aria-label", "On this page");
+    nav.setAttribute("aria-label", "Trong trang này");
     var label = document.createElement("small");
-    label.textContent = "on this page";
+    label.textContent = "trong trang này";
     nav.appendChild(label);
     var seen = {};
     heads.forEach(function (h) {
-      var base = slug(h.textContent);
+      var base = h.dataset.anchor || slug(h.textContent);
       seen[base] = (seen[base] || 0) + 1;
       var secId = page.id + "--" + base + (seen[base] > 1 ? "-" + seen[base] : "");
       if (!h.id) h.id = secId;
@@ -88,7 +88,7 @@
     if (links[page.id] && links[page.id].scrollIntoView) {
       try { links[page.id].scrollIntoView({ block: "nearest" }); } catch (e) {}
     }
-    document.title = page.dataset.title.replace(/&amp;/g, "&").replace(/^\d+\. /, "") + " · Emochy Wiki";
+    document.title = page.dataset.title.replace(/&amp;/g, "&").replace(/^\d+\. /, "") + " · Tài liệu Emochy";
     document.getElementById("side").classList.remove("open");
     document.getElementById("tocToggle").setAttribute("aria-expanded", "false");
     clearTimeout(leaving);
@@ -109,9 +109,9 @@
     page.querySelectorAll("img[loading]").forEach(function (img) { img.loading = "eager"; });
     var i = pages.indexOf(page);
     next.innerHTML = "";
-    if (i > 0) next.appendChild(step(pages[i - 1], "previous"));
+    if (i > 0) next.appendChild(step(pages[i - 1], "trước"));
     else next.appendChild(document.createElement("span"));
-    if (i < pages.length - 1) next.appendChild(step(pages[i + 1], "next"));
+    if (i < pages.length - 1) next.appendChild(step(pages[i + 1], "sau"));
     next.classList.remove("in");
     void next.offsetWidth;
     next.classList.add("in");
@@ -153,7 +153,7 @@
   function setFolded(folded) {
     root.classList.toggle("side-folded", folded);
     fold.setAttribute("aria-expanded", String(!folded));
-    fold.setAttribute("aria-label", folded ? "Show the sidebar" : "Hide the sidebar");
+    fold.setAttribute("aria-label", folded ? "Hiện thanh bên" : "Ẩn thanh bên");
   }
   setFolded(root.classList.contains("side-folded"));
   fold.addEventListener("click", function () {
@@ -181,9 +181,9 @@
     var button = document.createElement("button");
     button.type = "button";
     button.className = "copy press";
-    button.textContent = "Copy";
+    button.textContent = "Sao chép";
     button.addEventListener("click", function () {
-      var done = function () { button.textContent = "Copied!"; setTimeout(function () { button.textContent = "Copy"; }, 1300); };
+      var done = function () { button.textContent = "Đã sao chép!"; setTimeout(function () { button.textContent = "Sao chép"; }, 1300); };
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
     });
     code.parentNode.appendChild(button);
@@ -192,6 +192,9 @@
   // search: titles first, then headings, then the words inside; / jumps to it, arrows and enter pick
   var q = document.getElementById("q");
   var results = document.getElementById("results");
+  function searchText(value) {
+    return String(value).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+  }
   var index = pages.map(function (p) {
     var headings = Array.prototype.slice.call(p.querySelectorAll("h2, h3")).map(function (h) { return h.textContent.toLowerCase(); }).join(" · ");
     return {
@@ -204,19 +207,19 @@
   });
   var picked = 0;
   function search() {
-    var term = q.value.trim().toLowerCase();
+    var term = searchText(q.value.trim());
     if (!term) { results.classList.remove("open"); return; }
     var hits = index.map(function (e) {
-      var inTitle = e.title.toLowerCase().indexOf(term) >= 0;
-      var inHead = !inTitle && e.headings.indexOf(term) >= 0;
-      var at = e.text.indexOf(term);
+      var inTitle = searchText(e.title).indexOf(term) >= 0;
+      var inHead = !inTitle && searchText(e.headings).indexOf(term) >= 0;
+      var at = searchText(e.text).indexOf(term);
       if (!inTitle && !inHead && at < 0) return null;
       var snippet = at >= 0 ? "…" + e.text.slice(Math.max(0, at - 30), at + 64) + "…" : "";
       var score = inTitle ? 0 : (inHead ? 1 : 2);
       return { e: e, score: score, snippet: snippet };
     }).filter(Boolean).sort(function (a, b) { return a.score - b.score; }).slice(0, 10);
     picked = 0;
-    results.innerHTML = hits.length ? "" : '<a><span>nothing found for that, try another word</span></a>';
+    results.innerHTML = hits.length ? "" : '<a><span>Không tìm thấy kết quả. Hãy thử từ khóa khác.</span></a>';
     hits.forEach(function (h, i) {
       var a = document.createElement("a");
       a.href = "#" + h.e.id;
@@ -322,8 +325,8 @@
     var mobileRow = box.querySelector('[data-k="mobile"]').parentNode;
     mobileRow.style.opacity = on ? "1" : "0.4";
     document.getElementById("saverText").textContent = !on
-      ? "off: everything plays at the quality you picked."
-      : (mobile ? "on mobile data: " : "always: ") + "youtube plays its lightest stream, modules play High instead of lossless, and canvas covers and video backgrounds stay off.";
+      ? "Đã tắt: mọi nội dung phát theo chất lượng bạn chọn."
+      : (mobile ? "Khi dùng dữ liệu di động: " : "Luôn bật: ") + "YouTube phát luồng nhẹ nhất; mô-đun dùng chất lượng Cao thay vì không mất dữ liệu; ảnh bìa động và nền video được tắt.";
   }
   saver();
 })();

@@ -1,6 +1,8 @@
 # Emochy
 
-Emochy website, downloads and module documentation, maintained by Emu.
+Website, trang tải xuống và tài liệu mô-đun Emochy do Emu duy trì.
+
+Website sử dụng tiếng Việt, gồm nội dung hướng dẫn, nhãn giao diện, thông báo, ngày tháng và tìm kiếm không dấu. Các tên API, đoạn mã mẫu và tên sản phẩm được giữ đúng. Bố cục, hoạt ảnh và đường dẫn hiện có được giữ nguyên.
 
 Live website: https://emochy.vercel.app/
 

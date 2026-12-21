@@ -21,7 +21,7 @@
   };
 
   var TTL = 5 * 60 * 1000;
-  // Emochy 10+ is the default Stable line; 8.x and earlier live under the "Old Stable" tab.
+  // Emochy 10+ is the default Stable line; 8.x and earlier live under the "Ổn định cũ" tab.
   var STABLE_MIN_MAJOR = 10;
   var LEGACY_MAJOR = 8;
   var GH_PROFILE_SRC = "(?:https?:\\/\\/)?(?:www\\.)?github\\.com\\/([A-Za-z0-9-]+)(?:\\/)?(?![A-Za-z0-9_/-])";
@@ -81,7 +81,7 @@
   }
   function preLabel(r) {
     var m = String((r && r.name) || "").match(/\b(rc|beta|alpha)\s*\d*/i);
-    return m ? m[0].replace(/\s+/g, "").toUpperCase() : "Pre-release";
+    return m ? m[0].replace(/\s+/g, "").toUpperCase() : "Bản thử nghiệm";
   }
   function stableList(list) {
     return (list || []).filter(function (r) { return r && !r.draft && !isNightly(r); });
@@ -113,7 +113,7 @@
   function dateOf(value) {
     var d = new Date(value);
     if (isNaN(d.getTime())) return "";
-    return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    return d.toLocaleDateString("vi-VN", { day: "2-digit", month: "short", year: "numeric" });
   }
   function compact(n) {
     if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
@@ -212,21 +212,21 @@
       if (androidList && androidList.length) {
         var ar = latestStable(androidChannelList(androidList, "stable")) || latestStable(androidList);
         var aCount = totalAndroidDownloads(androidList);
-        if (ar) text("homeAndroidVer", version(ar) + " Beta");
-        text("homeAndroidCount", compact(aCount) + "+ Downloads");
+        if (ar) text("homeAndroidVer", version(ar) + " · Bản beta");
+        text("homeAndroidCount", compact(aCount) + "+ lượt tải");
       } else {
-        text("homeAndroidVer", "Latest Beta");
-        text("homeAndroidCount", "Open source on GitHub");
+        text("homeAndroidVer", "Bản beta mới nhất");
+        text("homeAndroidCount", "Mã nguồn mở trên GitHub");
       }
 
       if (desktopList && desktopList.length) {
         var dr = latestStable(desktopList);
         var dCount = totalDesktopDownloads(desktopList);
-        if (dr) text("homeDesktopVer", version(dr) + " Alpha");
-        text("homeDesktopCount", compact(dCount) + " Downloads");
+        if (dr) text("homeDesktopVer", version(dr) + " · Bản alpha");
+        text("homeDesktopCount", compact(dCount) + " lượt tải");
       } else {
-        text("homeDesktopVer", "Latest Alpha");
-        text("homeDesktopCount", "Open source on GitHub");
+        text("homeDesktopVer", "Bản alpha mới nhất");
+        text("homeDesktopCount", "Mã nguồn mở trên GitHub");
       }
     });
   }
@@ -280,8 +280,8 @@
     function updateBuilds(r) {
       ["arm64", "universal"].forEach(function (kind) {
         var asset = r ? pickApk(r, kind) : null;
-        text("file-" + kind, asset ? asset.name : "Official GitHub APK");
-        text("meta-" + kind, asset ? sizeOf(asset) : "On GitHub");
+        text("file-" + kind, asset ? asset.name : "APK từ GitHub Emochy");
+        text("meta-" + kind, asset ? sizeOf(asset) : "Trên GitHub");
         var direct = byId("direct-" + kind);
         if (direct) direct.href = asset ? asset.browser_download_url : ((r && r.html_url) || (REPOS.android.url + "/releases/latest"));
       });
@@ -313,7 +313,7 @@
       }
       var actions = document.createElement("div");
       actions.className = "rel-row-actions";
-      actions.appendChild(makeChip("Notes", "changelog.html#" + slug(r.tag_name), "notes"));
+      actions.appendChild(makeChip("Ghi chú", "changelog.html#" + slug(r.tag_name), "notes"));
       var arm = pickApk(r, "arm64");
       var uni = pickApk(r, "universal");
       if (arm) actions.appendChild(makeChip("arm64", arm.browser_download_url, "apk"));
@@ -332,7 +332,7 @@
       var nightlyOn = state.channel === "nightly";
       var legacyOn = state.channel === "legacy";
 
-      text("dlTitle", nightlyOn ? "Emochy Nightly" : (legacyOn ? "Emochy " + LEGACY_MAJOR : "Download for Android"));
+      text("dlTitle", nightlyOn ? "Emochy bản thử nghiệm" : (legacyOn ? "Emochy " + LEGACY_MAJOR : "Tải Emochy cho Android"));
 
       if (r) {
         show("dlFallbackNote", false);
@@ -342,31 +342,31 @@
           text("dlStatDate", dateOf(r.published_at || (r.assets && r.assets[0] && r.assets[0].updated_at)));
           resolveCommit(r);
         } else if (legacyOn) {
-          text("dlStatVer", version(r) + " Old Stable");
+          text("dlStatVer", version(r) + " · Ổn định cũ");
           text("dlStatDate", dateOf(r.published_at));
         } else {
-          text("dlStatVer", version(r) + " Beta");
+          text("dlStatVer", version(r) + " · Bản beta");
           text("dlStatDate", dateOf(r.published_at));
         }
         var total = totalAndroidDownloads(state.list);
-        text("dlStatTotal", total ? total.toLocaleString("en-GB") : "-");
-        text("dlTotal", total.toLocaleString("en-GB") + " downloads across " + state.list.length + " releases loaded");
+        text("dlStatTotal", total ? total.toLocaleString("vi-VN") : "-");
+        text("dlTotal", total.toLocaleString("vi-VN") + " lượt tải qua " + state.list.length + " bản phát hành");
 
         var pre = nightlyOn ? null : st.filter(isPre)[0];
         var preBanner = byId("dlPre");
         if (preBanner) {
           preBanner.hidden = !(pre && st.indexOf(pre) < st.indexOf(r));
           if (pre) {
-            text("dlPreText", preLabel(pre) + " " + version(pre) + " is available for early testing.");
+            text("dlPreText", preLabel(pre) + " " + version(pre) + " đã sẵn sàng để thử nghiệm.");
             var pl = byId("dlPreLink");
             if (pl) pl.href = pre.html_url || REPOS.android.url + "/releases";
           }
         }
       } else {
-        text("dlStatVer", nightlyOn ? "Nightly" : (legacyOn ? "Emochy " + LEGACY_MAJOR + " Old Stable" : "Latest"));
-        text("dlStatDate", loaded ? "On GitHub" : "Loading…");
+        text("dlStatVer", nightlyOn ? "Bản thử nghiệm" : (legacyOn ? "Emochy " + LEGACY_MAJOR + " · Ổn định cũ" : "Mới nhất"));
+        text("dlStatDate", loaded ? "Trên GitHub" : "Đang tải…");
         text("dlStatTotal", "-");
-        text("dlTotal", loaded ? "Live stats temporarily unavailable - download directly on GitHub" : "Loading releases…");
+        text("dlTotal", loaded ? "Tạm thời chưa lấy được số liệu — bạn có thể tải trực tiếp trên GitHub" : "Đang tải các bản phát hành…");
         show("dlFallbackNote", !!loaded);
       }
 
@@ -406,7 +406,7 @@
           state.list = state.list.concat(data || []);
           state.page = next;
           if (!raw.length || raw.length < 25 || (state.channel !== "legacy" && !list.length)) show("moreVersions", false);
-          text("dlTotal", totalAndroidDownloads(state.list).toLocaleString("en-GB") + " downloads across " + state.list.length + " releases loaded");
+          text("dlTotal", totalAndroidDownloads(state.list).toLocaleString("vi-VN") + " lượt tải qua " + state.list.length + " bản phát hành");
         }).catch(function () { show("moreVersions", false); });
       });
     }
@@ -444,30 +444,30 @@
       macos: {
         label: "macOS",
         ffmpeg: "brew install ffmpeg",
-        tip: "Not notarized by Apple yet. If macOS stops it, open System Settings → Privacy & Security → Open Anyway, just once.",
+        tip: "Chưa được Apple chứng thực. Nếu macOS chặn, vào Cài đặt hệ thống → Quyền riêng tư và bảo mật → Vẫn mở để cho phép chạy lần đầu.",
         packages: [
-          { name: "Apple Silicon", tag: "Recommended", primary: matchAsset(assets, /arm64\.dmg$/i), altLabel: "Portable .zip", alt: matchAsset(assets, /macos-arm64\.zip$/i) },
-          { name: "Universal Mac", tag: "Apple Silicon & Intel", primary: matchAsset(assets, /universal\.dmg$/i), altLabel: "Portable .zip", alt: matchAsset(assets, /macos-universal\.zip$/i) },
-          { name: "Intel Mac", tag: "Older Macs", primary: matchAsset(assets, /x86_64\.dmg$/i), altLabel: "Portable .zip", alt: matchAsset(assets, /macos-x86_64\.zip$/i) }
+          { name: "Apple Silicon", tag: "Khuyên dùng", primary: matchAsset(assets, /arm64\.dmg$/i), altLabel: "Bản ZIP di động", alt: matchAsset(assets, /macos-arm64\.zip$/i) },
+          { name: "Universal Mac", tag: "Apple Silicon & Intel", primary: matchAsset(assets, /universal\.dmg$/i), altLabel: "Bản ZIP di động", alt: matchAsset(assets, /macos-universal\.zip$/i) },
+          { name: "Intel Mac", tag: "Máy Mac đời cũ", primary: matchAsset(assets, /x86_64\.dmg$/i), altLabel: "Bản ZIP di động", alt: matchAsset(assets, /macos-x86_64\.zip$/i) }
         ]
       },
       windows: {
         label: "Windows",
         ffmpeg: "winget install ffmpeg",
-        tip: "It isn't signed yet, so SmartScreen may warn you. Click More info, then Run anyway.",
+        tip: "Ứng dụng chưa có chứng thư ký Windows nên SmartScreen có thể cảnh báo. Chọn Thông tin thêm (More info), rồi Vẫn chạy (Run anyway).",
         packages: [
-          { name: "Windows 64-bit", tag: "Recommended", primary: matchAsset(assets, /(?:win64|windows-x64)\.exe$/i), altLabel: "Portable .zip", alt: matchAsset(assets, /windows-x64\.zip$/i) },
+          { name: "Windows 64-bit", tag: "Khuyên dùng", primary: matchAsset(assets, /(?:win64|windows-x64)\.exe$/i), altLabel: "Bản ZIP di động", alt: matchAsset(assets, /windows-x64\.zip$/i) },
         ]
       },
       linux: {
         label: "Linux",
         ffmpeg: "sudo apt install ffmpeg",
-        tip: "Emochy draws with Vulkan, so make sure your Vulkan driver is installed.",
+        tip: "Emochy dựng giao diện bằng Vulkan. Hãy cài trình điều khiển Vulkan phù hợp.",
         packages: [
-          { name: "Debian / Ubuntu", tag: "Recommended", primary: matchAsset(assets, /\.deb$/i) },
+          { name: "Debian / Ubuntu", tag: "Khuyên dùng", primary: matchAsset(assets, /\.deb$/i) },
           { name: "Fedora", tag: ".rpm", primary: matchAsset(assets, /\.rpm$/i) },
           { name: "Arch", tag: ".pkg.tar.zst", primary: matchAsset(assets, /\.pkg\.tar\.zst$/i) },
-          { name: "Any Linux", tag: ".tar.gz", primary: matchAsset(assets, /linux.*\.tar\.gz$/i) }
+          { name: "Mọi bản Linux", tag: ".tar.gz", primary: matchAsset(assets, /linux.*\.tar\.gz$/i) }
         ]
       }
     };
@@ -489,7 +489,7 @@
       var card = el("div", "build-card");
       card.appendChild(el("span", "build-tag", pkg.tag));
       card.appendChild(el("span", "build-name", pkg.name));
-      card.appendChild(el("span", "build-file", pkg.primary ? pkg.primary.name : "On GitHub Releases"));
+      card.appendChild(el("span", "build-file", pkg.primary ? pkg.primary.name : "Trên trang phát hành GitHub"));
       var row = el("div", "build-row");
       var sub = el("span", "build-sub", pkg.primary ? sizeOf(pkg.primary) : "");
       if (pkg.alt) {
@@ -501,7 +501,7 @@
       var dl = el("a", "build-dl press");
       dl.href = pkg.primary ? pkg.primary.browser_download_url : fallbackUrl;
       dl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v11M7 11l5 5 5-5M5.5 19.5h13"/></svg>';
-      dl.appendChild(document.createTextNode(pkg.primary ? "Download" : "GitHub"));
+      dl.appendChild(document.createTextNode(pkg.primary ? "Tải xuống" : "GitHub"));
       row.appendChild(sub);
       row.appendChild(dl);
       card.appendChild(row);
@@ -538,7 +538,7 @@
 
       var actions = document.createElement("div");
       actions.className = "rel-row-actions";
-      actions.appendChild(makeChip("Notes", "changelog.html?platform=desktop#" + slug(r.tag_name), "notes"));
+      actions.appendChild(makeChip("Ghi chú", "changelog.html?platform=desktop#" + slug(r.tag_name), "notes"));
       var assets = desktopAssets(r);
       var mac = matchAsset(assets, /arm64\.dmg$/i) || matchAsset(assets, /universal\.dmg$/i);
       var win = matchAsset(assets, /(?:win64|windows-x64)\.exe$/i);
@@ -546,7 +546,7 @@
       if (mac) actions.appendChild(makeChip("macOS", mac.browser_download_url, "apk"));
       if (win) actions.appendChild(makeChip("Windows", win.browser_download_url, "apk"));
       if (deb) actions.appendChild(makeChip(".deb", deb.browser_download_url, "apk"));
-      actions.appendChild(makeChip("All files", r.html_url || REPOS.desktop.url + "/releases"));
+      actions.appendChild(makeChip("Tất cả tệp", r.html_url || REPOS.desktop.url + "/releases"));
 
       row.appendChild(id);
       row.appendChild(actions);
@@ -567,8 +567,8 @@
         var cmd = byId("deskFfmpegCmd");
         if (!cmd || !navigator.clipboard) return;
         navigator.clipboard.writeText(cmd.textContent || "").then(function () {
-          copyBtn.textContent = "Copied!";
-          setTimeout(function () { copyBtn.textContent = "Copy"; }, 1400);
+          copyBtn.textContent = "Đã sao chép!";
+          setTimeout(function () { copyBtn.textContent = "Sao chép"; }, 1400);
         }).catch(function () {});
       });
     }
@@ -580,14 +580,14 @@
       state.list = data || [];
       var r = latestStable(state.list);
       if (r) {
-        text("deskStatVer", version(r) + " Alpha");
+        text("deskStatVer", version(r) + " · Bản alpha");
         text("deskStatDate", dateOf(r.published_at));
         var total = totalDesktopDownloads(state.list);
-        text("deskStatTotal", total.toLocaleString("en-GB"));
-        text("deskTotal", total.toLocaleString("en-GB") + " downloads across " + state.list.length + " Desktop releases");
+        text("deskStatTotal", total.toLocaleString("vi-VN"));
+        text("deskTotal", total.toLocaleString("vi-VN") + " lượt tải qua " + state.list.length + " bản phát hành máy tính");
       } else {
-        text("deskStatDate", "On GitHub");
-        text("deskTotal", "Download all Desktop releases directly from GitHub");
+        text("deskStatDate", "Trên GitHub");
+        text("deskTotal", "Tải các bản máy tính trực tiếp từ GitHub");
       }
 
       renderOS();
@@ -622,7 +622,7 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "rel-show-all";
-      btn.textContent = "Show full notes";
+      btn.textContent = "Xem đầy đủ ghi chú";
       btn.addEventListener("click", function () {
         body.classList.remove("clamped");
         if (btn.parentNode) btn.parentNode.removeChild(btn);
@@ -645,12 +645,12 @@
       if (first) {
         var latest = document.createElement("span");
         latest.className = "rel-status";
-        latest.textContent = "latest";
+        latest.textContent = "mới nhất";
         head.appendChild(latest);
       } else if (legacyLatest) {
         var old = document.createElement("span");
         old.className = "rel-badge quiet";
-        old.textContent = "Old Stable";
+        old.textContent = "Ổn định cũ";
         head.appendChild(old);
       } else if (isPre(r)) {
         var pre = document.createElement("span");
@@ -690,7 +690,7 @@
         if (win) chips.appendChild(makeChip("Windows x64", win.browser_download_url, "apk"));
         if (deb) chips.appendChild(makeChip("Linux .deb", deb.browser_download_url, "apk"));
       }
-      chips.appendChild(makeChip("View on GitHub", r.html_url || REPOS[state.platform].url + "/releases"));
+      chips.appendChild(makeChip("Xem trên GitHub", r.html_url || REPOS[state.platform].url + "/releases"));
       card.appendChild(chips);
       col.appendChild(card);
 

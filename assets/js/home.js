@@ -171,7 +171,7 @@
 
     play.addEventListener("click", function () {
       var paused = mini.classList.toggle("paused-song");
-      play.setAttribute("aria-label", paused ? "Play" : "Pause");
+      play.setAttribute("aria-label", paused ? "Phát" : "Tạm dừng");
     });
 
     // next swaps to the other song, and the player behind it if it's open
@@ -185,7 +185,7 @@
       if (player.dataset.src) player.dataset.src = s.player;
       else player.src = s.player;
       mini.classList.remove("paused-song");
-      play.setAttribute("aria-label", "Pause");
+      play.setAttribute("aria-label", "Tạm dừng");
       var bar = mini.querySelector(".tour-mini-progress");
       bar.classList.remove("restart");
       void bar.offsetWidth;
